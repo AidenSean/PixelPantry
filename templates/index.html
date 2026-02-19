@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelPantry</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span>PixelPantry</span>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button id="addBtn" class="add-btn">
+                    <span>+ Add Item</span>
+                </button>
+                <button id="recipeBtn" class="recipe-btn">
+                    <span>What can I cook?</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="inventory-grid" id="inventoryGrid">
+            <!-- Items will be injected here via JS -->
+        </main>
+    </div>
+
+    <!-- Add Item Modal -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Add New Item</h2>
+            <form id="addItemForm">
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" name="name" required placeholder="e.g., Milk">
+                </div>
+                <div class="form-group">
+                    <label for="itemQuantity">Quantity</label>
+                    <input type="text" id="itemQuantity" name="quantity" required placeholder="e.g., 1L">
+                </div>
+                <div class="form-group">
+                    <label for="itemExpiry">Expiry Date</label>
+                    <input type="date" id="itemExpiry" name="expiry_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemCategory">Category</label>
+                    <select id="itemCategory" name="category">
+                        <option value="Dairy">Dairy</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Meat">Meat</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Add to Pantry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Recipe Sidebar -->
+    <div class="sidebar" id="recipeSidebar">
+        <h2>Suggested Recipes</h2>
+        <div id="recipeList">
+            <!-- Recipes will be injected here -->
+        </div>
+        <button id="closeSidebar" class="submit-btn" style="margin-top: 1rem;">Close</button>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
